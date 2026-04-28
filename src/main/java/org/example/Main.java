@@ -1,6 +1,10 @@
 package org.example;
 
+import java.nio.charset.StandardCharsets;
+import java.security.NoSuchAlgorithmException;
+import java.util.Base64;
 import java.util.Scanner;
+import java.security.MessageDigest;
 
 public class Main {
     static Scanner scanner = new Scanner(System.in);
@@ -16,12 +20,13 @@ public class Main {
     }
 
     static int register() {
-        System.out.println("Username: ");
-        String username = scanner.nextLine();
+        System.out.print("Email: ");
+        String email = scanner.nextLine();
+        String password;
         while (true) {
-            System.out.println("Password: ");
-            String password = scanner.nextLine();
-            System.out.println("Confirm Password: ");
+            System.out.print("Password: ");
+            password = scanner.nextLine();
+            System.out.print("Confirm Password: ");
             String passwordConfirmation = scanner.nextLine();
 
             if (password.equals(passwordConfirmation)) {
@@ -30,7 +35,20 @@ public class Main {
             System.out.println("Passwords do not match");
         }
 
-        return 0;
+        byte[] bytes = password.getBytes(StandardCharsets.UTF_8);
+        MessageDigest md;
+        try {
+            md = MessageDigest.getInstance("MD5");
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException(e);
+        }
+        byte[] digest = md.digest(bytes);
+        String hashed = Base64.getEncoder().encodeToString(digest);
+
+        // Insert
+        int pin = (int)(Math.random() * 9000) + 1000;
+        Database db = new Database();
+        return db.createUser(email, hashed, String.valueOf(pin));
     }
 
     static void main() {
@@ -55,6 +73,6 @@ public class Main {
             System.out.println("Invalid input");
         }
 
-        System.out.println("Logged in.");
+        System.out.println("Logged in with id " + userId);
     };
 }
