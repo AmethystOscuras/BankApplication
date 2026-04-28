@@ -87,6 +87,11 @@ public class Main {
     }
 
     static void withdraw(User user) {
+        Database db = new Database();
+        if (db.getTransactionCountToday(user) >= 3) {
+            System.out.println("You've reached today's withdrawal limit");
+            return;
+        }
         double amount;
         while (true) {
             System.out.print("Enter amount: ");
@@ -112,7 +117,6 @@ public class Main {
             return;
         }
         user.balance -= amount;
-        Database db = new Database();
         db.updateBalance(user, -amount);
         db.logTransaction(user, "withdrawal", amount);
     }

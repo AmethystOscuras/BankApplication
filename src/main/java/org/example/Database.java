@@ -109,4 +109,23 @@ public class Database {
         }
         return transactions;
     }
+
+    int getTransactionCountToday(User user) {
+        String query = "SELECT COUNT(*) AS count FROM transactions WHERE DATE(createdAt) = DATE(CURRENT_TIMESTAMP) AND type = 'withdrawal' AND user_id = ?";
+        int count = 0;
+        try {
+            var conn = DriverManager.getConnection(url);
+            var pstmt = conn.prepareStatement(query);
+
+            pstmt.setInt(1, user.id);
+            var rs = pstmt.executeQuery();
+            if (rs.next()) {
+                count = rs.getInt("count");
+            }
+            conn.close();
+        } catch (SQLException e) {
+            System.err.println(e.getMessage());
+        }
+        return count;
+    }
 }
