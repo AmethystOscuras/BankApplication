@@ -84,6 +84,36 @@ public class Main {
         db.updateBalance(user, amount);
     }
 
+    static void withdraw(User user) {
+        double amount;
+        while (true) {
+            System.out.print("Enter amount: ");
+            amount = scanner.nextDouble();
+            scanner.nextLine();
+            if (amount <= user.balance) {
+                break;
+            }
+            System.out.println("Invalid funds");
+        }
+        int attempts = 0;
+        while (attempts < 3) {
+            System.out.print("Enter PIN: ");
+            String pin = scanner.nextLine();
+            if (pin.equals(user.pin)) {
+                break;
+            }
+            System.out.println("Invalid PIN");
+            attempts++;
+        }
+        if (attempts >= 3) {
+            System.out.println("3 invalid attempts");
+            return;
+        }
+        user.balance -= amount;
+        Database db = new Database();
+        db.updateBalance(user, -amount);
+    }
+
     static void main() {
         System.out.println("Bank");
         User user;
@@ -125,7 +155,7 @@ public class Main {
             } else if (choice == 2) {
                 deposit(user);
             } else if (choice == 3) {
-                // To implement
+                withdraw(user);
             } else if (choice == 4) {
                 break;
             }
