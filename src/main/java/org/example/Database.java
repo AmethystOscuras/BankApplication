@@ -1,10 +1,8 @@
 package org.example;
 
 import javax.xml.transform.Result;
-import java.sql.DriverManager;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
+import java.util.ArrayList;
 
 public class Database {
     String url = "jdbc:sqlite:db.sqlite";
@@ -86,5 +84,29 @@ public class Database {
         } catch (SQLException e) {
             System.err.println(e.getMessage());
         }
+    }
+
+    ArrayList<Transaction> getTransactions(User user) {
+        String query = "SELECT * FROM transactions WHERE user_id = ?";
+        ArrayList<Transaction> transactions = new ArrayList<>();
+        try {
+            var conn = DriverManager.getConnection(url);
+            var pstmt = conn.prepareStatement(query);
+            pstmt.setInt(1, user.id);
+            var rs = pstmt.executeQuery();
+            while (rs.next()) {
+                transactions.add(new Transaction(
+                        rs.getInt("id"),
+                        rs.getInt("user_id"),
+                        rs.getString("type"),
+                        rs.getDouble("amount"),
+                        rs.getString("createdAt")
+                ));
+            }
+            conn.close();
+        } catch (SQLException e) {
+            System.err.println(e.getMessage());
+        }
+        return transactions;
     }
 }

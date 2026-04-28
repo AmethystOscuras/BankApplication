@@ -3,6 +3,7 @@ package org.example;
 import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
 import java.sql.ResultSet;
+import java.util.ArrayList;
 import java.util.Base64;
 import java.util.Scanner;
 import java.security.MessageDigest;
@@ -116,6 +117,17 @@ public class Main {
         db.logTransaction(user, "withdrawal", amount);
     }
 
+    static void viewTransactions(User user) {
+        Database db = new Database();
+        ArrayList<Transaction> transactions = db.getTransactions(user);
+        System.out.println("Transactions");
+        System.out.println("Type | Amount | Date");
+        System.out.println("---------------------");
+        for (Transaction transaction: transactions) {
+            System.out.println(transaction.type + " | " + transaction.amount + " | " + transaction.createdAt);
+        }
+    }
+
     static void main() {
         System.out.println("Bank");
         User user;
@@ -146,7 +158,8 @@ public class Main {
             System.out.println("[1] Check Balance");
             System.out.println("[2] Deposit");
             System.out.println("[3] Withdraw");
-            System.out.println("[4] Exit");
+            System.out.println("[4] View Transactions");
+            System.out.println("[5] Exit");
 
             System.out.print("Enter choice: ");
 
@@ -159,6 +172,8 @@ public class Main {
             } else if (choice == 3) {
                 withdraw(user);
             } else if (choice == 4) {
+                viewTransactions(user);
+            } else if (choice == 5) {
                 break;
             }
         }
