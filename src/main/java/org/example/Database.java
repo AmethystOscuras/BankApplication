@@ -1,5 +1,6 @@
 package org.example;
 
+import javax.xml.transform.Result;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -28,5 +29,28 @@ public class Database {
             System.err.println(e.getMessage());
         }
         return 0;
+    }
+
+    User getUserByEmail(String email) {
+        String query = "SELECT * FROM users WHERE email = ?";
+        try {
+            var conn = DriverManager.getConnection(url);
+            var pstmt = conn.prepareStatement(query);
+            pstmt.setString(1, email);
+            var rs = pstmt.executeQuery();
+            if (rs.next()) {
+                return new User(
+                        rs.getInt("id"),
+                        rs.getString("email"),
+                        rs.getString("password"),
+                        rs.getString("pin"),
+                        rs.getDouble("balance")
+                );
+            }
+            return null;
+        } catch (SQLException e) {
+            System.err.println(e.getMessage());
+        }
+        return null;
     }
 }
