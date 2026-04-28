@@ -72,7 +72,16 @@ public class Main {
     }
 
     static void checkBalance(User user) {
+        System.out.println("Your balance is " + user.balance);
+    }
 
+    static void deposit(User user) {
+        System.out.print("Enter amount: ");
+        double amount = scanner.nextDouble();
+        scanner.nextLine();
+        user.balance += amount;
+        Database db = new Database();
+        db.updateBalance(user, amount);
     }
 
     static void main() {
@@ -106,14 +115,15 @@ public class Main {
             System.out.println("[2] Deposit");
             System.out.println("[3] Withdraw");
             System.out.println("[4] Exit");
-            System.out.println("Enter choice: ");
+
+            System.out.print("Enter choice: ");
 
             int choice = scanner.nextInt();
             scanner.nextLine();
             if (choice == 1) {
-                // To implement
+                checkBalance(user);
             } else if (choice == 2) {
-                // To implement
+                deposit(user);
             } else if (choice == 3) {
                 // To implement
             } else if (choice == 4) {

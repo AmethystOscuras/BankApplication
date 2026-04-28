@@ -38,8 +38,9 @@ public class Database {
             var pstmt = conn.prepareStatement(query);
             pstmt.setString(1, email);
             var rs = pstmt.executeQuery();
+            User user = null;
             if (rs.next()) {
-                return new User(
+                user = new User(
                         rs.getInt("id"),
                         rs.getString("email"),
                         rs.getString("password"),
@@ -47,10 +48,27 @@ public class Database {
                         rs.getDouble("balance")
                 );
             }
-            return null;
+            conn.close();
+            return user;
         } catch (SQLException e) {
             System.err.println(e.getMessage());
         }
         return null;
+    }
+
+    void updateBalance(User user, double amount) {
+        String query = "UPDATE users SET balance = balance + ? WHERE id = ?";
+
+        try {
+            var conn = DriverManager.getConnection(url);
+            var pstmt = conn.prepareStatement(query);
+
+            pstmt.setDouble(1, amount);
+            pstmt.setInt(2, user.id);
+            pstmt.executeUpdate();
+            conn.close();
+        } catch (SQLException e) {
+            System.err.println(e.getMessage());
+        }
     }
 }
