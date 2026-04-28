@@ -71,4 +71,20 @@ public class Database {
             System.err.println(e.getMessage());
         }
     }
+
+    void logTransaction(User user, String type, double amount) {
+        String query = "INSERT INTO transactions (user_id, type, amount) VALUES (?, ?, ?)";
+        try {
+            var conn = DriverManager.getConnection(url);
+            var pstmt = conn.prepareStatement(query);
+
+            pstmt.setInt(1, user.id);
+            pstmt.setString(2, type);
+            pstmt.setDouble(3, amount);
+            pstmt.executeUpdate();
+            conn.close();
+        } catch (SQLException e) {
+            System.err.println(e.getMessage());
+        }
+    }
 }

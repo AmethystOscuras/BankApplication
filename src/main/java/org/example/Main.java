@@ -82,6 +82,7 @@ public class Main {
         user.balance += amount;
         Database db = new Database();
         db.updateBalance(user, amount);
+        db.logTransaction(user, "deposit", amount);
     }
 
     static void withdraw(User user) {
@@ -112,6 +113,7 @@ public class Main {
         user.balance -= amount;
         Database db = new Database();
         db.updateBalance(user, -amount);
+        db.logTransaction(user, "withdrawal", amount);
     }
 
     static void main() {
