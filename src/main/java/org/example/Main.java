@@ -71,6 +71,10 @@ public class Main {
         return db.getUserByEmail(email);
     }
 
+    static void checkBalance(User user) {
+
+    }
+
     static void main() {
         System.out.println("Bank");
         User user;
@@ -94,5 +98,29 @@ public class Main {
         }
 
         System.out.println("Welcome user " + user.email);
+
+        // Program Loop
+        while (true) {
+            System.out.println("Select an action");
+            System.out.println("[1] Check Balance");
+            System.out.println("[2] Deposit");
+            System.out.println("[3] Withdraw");
+            System.out.println("[4] Exit");
+            System.out.println("Enter choice: ");
+
+            int choice = scanner.nextInt();
+            scanner.nextLine();
+            if (choice == 1) {
+                // To implement
+            } else if (choice == 2) {
+                // To implement
+            } else if (choice == 3) {
+                // To implement
+            } else if (choice == 4) {
+                break;
+            }
+        }
+
+        System.out.println("Goodbye.");
     };
 }
